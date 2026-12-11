@@ -38,15 +38,8 @@ jobs:
             echo "KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> "$GITHUB_ENV"
             echo "Keystore loaded from secrets"
           else
-            echo "Secrets not set — generating one-time keystore"
-            keytool -genkeypair -v -keystore /tmp/mostex-sign.p12 -storetype PKCS12 \
-              -alias mostex -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass mostex123 -keypass mostex123 \
-              -dname "CN=MosTex, O=MosTex, C=RU"
-            echo "KEYSTORE_FILE=/tmp/mostex-sign.p12" >> "$GITHUB_ENV"
-            echo "KEYSTORE_PASSWORD=mostex123" >> "$GITHUB_ENV"
-            echo "KEY_ALIAS=mostex" >> "$GITHUB_ENV"
-            echo "KEY_PASSWORD=mostex123" >> "$GITHUB_ENV"
+            echo "Using committed keystore android-sign.p12"
+            test -f android-sign.p12
           fi
 
       - name: Build APK

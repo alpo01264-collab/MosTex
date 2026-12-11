@@ -7,8 +7,7 @@ android/app/src/main/assets/
 *.apk
 *.aab
 
-# Keystore (не коммитить!)
-android-sign.p12
+# Keystore (личный ключ подписи для персонального приложения)
 *.jks
 *.keystore
 
