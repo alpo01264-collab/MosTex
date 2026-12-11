@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MosTex — управление досками</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-logo">📺</span>
+    <div>
+      <h1>MosTex</h1>
+      <p class="subtitle">Дистанционное управление досками</p>
+    </div>
+  </div>
+  <div class="net-status" id="netStatus" title="Состояние сети">
+    <span class="dot" id="netDot"></span>
+    <span id="netText">Wi-Fi</span>
+  </div>
+</header>
+
+<main>
+  <!-- Панель действий -->
+  <section class="toolbar">
+    <button id="scanBtn" class="btn btn-primary">
+      <span class="btn-icon">🔍</span> Найти доски
+    </button>
+    <button id="addBtn" class="btn btn-ghost">
+      <span class="btn-icon">➕</span> Добавить по IP
+    </button>
+  </section>
+
+  <p class="hint" id="hint">
+    Телефон и доски должны быть в одной Wi-Fi сети.
+    Нажмите «Найти доски» — приложение просканирует сеть.
+  </p>
+
+  <!-- Прогресс сканирования -->
+  <div class="scan-progress" id="scanProgress" hidden>
+    <div class="scan-bar"><div class="scan-fill" id="scanFill"></div></div>
+    <p class="scan-text" id="scanText">Сканирование…</p>
+  </div>
+
+  <!-- Список досок -->
+  <section id="boardList" class="board-list"></section>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">📡</div>
+    <p class="empty-title">Доски не найдены</p>
+    <p class="empty-text">Подключитесь к Wi-Fi и нажмите «Найти доски»,<br>или добавьте доску вручную по IP-адресу.</p>
+  </div>
+
+  <!-- Массовое управление -->
+  <section class="bulk" id="bulkPanel" hidden>
+    <h2>Массовое управление</h2>
+    <div class="bulk-row">
+      <button id="allOffBtn" class="btn btn-danger">⏻ Выключить все</button>
+      <button id="allOnBtn" class="btn btn-success">⏻ Включить все</button>
+    </div>
+  </section>
+</main>
+
+<!-- Модальное окно: добавление по IP -->
+<div class="modal-backdrop" id="addModal" hidden>
+  <div class="modal">
+    <h2>Добавить доску по IP</h2>
+    <p class="modal-sub">IP-адрес доски в локальной сети, например <code>192.168.1.42</code></p>
+    <input type="text" id="ipInput" inputmode="numeric" placeholder="192.168.1.42" autocomplete="off">
+    <p class="modal-error" id="ipError" hidden></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelAdd">Отмена</button>
+      <button class="btn btn-primary" id="confirmAdd">Добавить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Тосты -->
+<div class="toasts" id="toasts"></div>
+
+<footer class="app-footer">
+  <p>MosTex · локальная сеть · API: <code>/api/status</code>, <code>/api/power</code></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
