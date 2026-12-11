@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'net.mostex.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "net.mostex.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            // Ключ подписи: из CI-секрета (KEYSTORE_FILE и пароли),
+            // либо локальный android-sign.p12 из корня проекта.
+            def ksFile = System.getenv('KEYSTORE_FILE')
+            storeFile file(ksFile ? ksFile : "${rootProject.projectDir}/../android-sign.p12")
+            storeType 'PKCS12'
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: 'mostex123'
+            keyAlias System.getenv('KEY_ALIAS') ?: 'mostex'
+            keyPassword System.getenv('KEY_PASSWORD') ?: 'mostex123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// Веб-приложение (папка app/) копируется в assets — единый источник кода.
+tasks.register('syncWebAssets', Copy) {
+    from "${rootProject.projectDir}/../app"
+    into 'src/main/assets/www'
+    include '*.html', '*.css', '*.js'
+}
+preBuild.dependsOn 'syncWebAssets'
